@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A surprise for you</title>
 <meta name="claude:search" content="A Christmas surprise greeting page with snow, balloons, music, photo memories, a dancing cat, a typed letter and a gift box.">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Amiri&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--ink:#fff8e7;--gold:#ffd166;--red:#c81e3a}
 *{box-sizing:inherit}[hidden]{display:none!important}
@@ -88,6 +88,33 @@ figcaption{padding-top:.6rem}
 #gate.bad .field{animation:no .45s}#gate.bad #pass{border-color:#ff5468}
 @keyframes no{20%,60%{transform:translateX(-.7rem)}40%,80%{transform:translateX(.7rem)}}
 #fpass{font:800 1.2rem Nunito,system-ui,sans-serif;text-align:center;padding:.7rem;border-radius:3rem;border:3px solid var(--gold);background:#fffdf6;color:#3a1a05;max-width:100%}
+.float{position:fixed;bottom:-3rem;font-size:2rem;pointer-events:none;z-index:2;animation:float 4s ease-in forwards}
+@keyframes float{to{transform:translateY(-115vh) rotate(25deg)}}
+.aura{position:absolute;inset:-20%;opacity:0;transition:opacity 1s;background:radial-gradient(circle at 20% 30%,var(--a) 0,transparent 28%),radial-gradient(circle at 80% 70%,var(--a) 0,transparent 25%);filter:blur(30px);animation:drift 9s ease-in-out infinite alternate}
+.themed .aura{opacity:.3}@keyframes drift{to{transform:translate(8%,-6%) scale(1.15) rotate(12deg)}}
+.themed .hill,.themed .moon{opacity:.35}
+.themed .btn:not(#no):not(#back){background:linear-gradient(120deg,var(--gold),#fff,var(--gold)) 0 0/220% 100%;animation:sheen 3s linear infinite;box-shadow:0 0 24px var(--a)}
+@keyframes sheen{to{background-position:-220% 0}}
+.themed h2{text-shadow:0 0 18px var(--a),0 3px 10px #000a}
+.themed figure{border:4px solid transparent;border-radius:1.2rem;background:linear-gradient(#fffdf6,#fffdf6) padding-box,linear-gradient(140deg,var(--gold),var(--a),var(--gold)) border-box;box-shadow:0 0 45px var(--a),0 18px 40px #0009}
+.themed .ph{background:linear-gradient(140deg,var(--a),var(--gold));border-radius:.7rem}
+.themed #letter{border:4px solid var(--gold);box-shadow:0 0 45px var(--a)}
+.themed .lights i:nth-child(n){color:var(--gold);background:var(--gold)}.themed .lights i:nth-child(even){color:var(--a);background:var(--a)}
+.hero{font-family:"Great Vibes",cursive;font-size:clamp(4rem,22vw,7rem);line-height:1.3;color:var(--gold);text-shadow:0 0 30px var(--a),0 4px 8px #000}
+#photo img{aspect-ratio:auto;object-fit:contain;max-height:60vh}
+#thing img[src*="rodaina-cartoon"]{object-fit:contain}
+#thing img[src*=omar-cartoon]{object-fit:contain}#letter{unicode-bidi:plaintext;text-align:start}
+#env{background:none;border:0;color:var(--ink);font:800 1.1rem Nunito,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+#env span{font-size:9rem;line-height:1.2;filter:drop-shadow(0 0 25px var(--gold));animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-1rem) rotate(-6deg)}}
+#letter{animation:unfold .9s ease both}@keyframes unfold{from{transform:scaleY(.05);opacity:0}}
+figure img{cursor:zoom-in}
+#zoom,#end{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.8rem;padding:1rem}
+#zoom{z-index:8;background:#000e;cursor:zoom-out}#zoom img{max-width:100%;max-height:85vh;object-fit:contain}
+#end{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--a) 35%,#000),#050508 75%);animation:in 1s ease both}
+#letter{font:400 1.3rem/2.15 Amiri,"Noto Naskh Arabic",serif;text-align:center;unicode-bidi:normal;padding:1.4rem 1.3rem;outline:2px dashed var(--a);outline-offset:-12px;background:linear-gradient(#fffdf6,#fff3dc)}
+#letter::before{content:attr(data-head);display:block;direction:ltr;font:400 2.8rem/1.6 "Great Vibes",cursive;border-bottom:2px solid var(--a);margin-bottom:1rem}
+#letter::after{content:"✦ ❄ ✦";display:block;color:var(--a);margin-top:.8rem}
 @media(prefers-reduced-motion:reduce){.star{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -96,21 +123,23 @@ figcaption{padding-top:.6rem}
 <div id="wipe" aria-hidden="true"></div>
 <div id="dots" aria-hidden="true"></div>
 <button class="btn" id="back" hidden>Back</button>
-<div class="night" aria-hidden="true"><div class="moon"></div><div class="star"></div><div class="hill a"></div><div class="hill b"></div></div>
+<div class="night" aria-hidden="true"><div class="aura"></div><div class="moon"></div><div class="star"></div><div class="hill a"></div><div class="hill b"></div></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <button class="btn" id="music" hidden aria-label="Turn music on or off">🔊</button>
 <div id="gate" hidden><div class="big" id="lock">🔒</div><h2>Enter your password</h2><div class="field"><input id="pass" type="password" autocomplete="off" autocapitalize="off" placeholder="Password" aria-label="Password"><button id="eye" type="button" aria-label="Show password">👁️</button></div><button class="btn" id="unlock">Unlock</button><p id="wrong" role="alert"></p><button class="btn" id="hintBtn" hidden>Do you need a hint?</button><p id="hint" aria-live="polite"></p></div>
+<div id="zoom" hidden><img alt=""><p>Tap to close</p></div>
+<div id="end" hidden><div class="big" id="endIcon"></div><h2>Merry Christmas</h2><div class="hero" id="endName"></div><p>Thank you for being part of my year.</p><button class="btn" id="again">Watch again</button></div>
 <main>
 <section class="scene" id="welcome"><div class="big">🎄</div><h2>Merry Christmas</h2><p>Someone made something just for you. Turn your sound on.</p><button class="btn" data-go="ask">Continue</button></section>
 <section class="scene" id="ask" hidden><div class="big">🎅</div><h2>Do you want to see your present?</h2><div class="row"><button class="btn" id="sure">Sure</button><button class="btn" id="no">No</button></div></section>
-<section class="scene" id="intro" hidden><div class="big" id="introIcon"></div><h2 id="introText"></h2><button class="btn" id="toThings">Next</button></section>
+<section class="scene" id="intro" hidden><div class="big" id="introIcon"></div><div class="hero" id="hero"></div><h2 id="introText"></h2><button class="btn" id="toThings">Next</button></section>
 <section class="scene" id="pick" hidden><h2 id="pickTitle"></h2><div class="row" id="names"></div><div id="login" class="row" hidden><input id="fpass" type="password" autocomplete="off" placeholder="Password" aria-label="Password"><button class="btn" id="enter">Unlock</button><p id="bad" role="alert"></p></div></section>
 <section class="scene" id="reminds" hidden><h2>Things that remind me of you</h2><figure id="thing" aria-live="polite"></figure><button class="btn" id="toMemories">Next</button></section>
 <section class="scene" id="memories" hidden><h2>Our memories</h2><figure id="photo" aria-live="polite"></figure><button class="btn" id="next">Next</button></section>
 <section class="scene" id="show" hidden><h2>A very special guest</h2><div id="stage"><div id="cat" role="img" aria-label="A dancing cat">🐈</div><div class="curtain l"></div><div class="curtain r"></div></div><button class="btn" data-go="words">Next</button></section>
 <section class="scene" id="tree" hidden><h2 id="treeText">Tap every light</h2><div class="bulbs" id="bulbs"></div><button class="btn" id="treeNext" data-go="next" hidden>Next</button></section>
-<section class="scene" id="words" hidden><h2>A letter for you</h2><div id="letter"></div><button class="btn" data-go="next" id="toGift" hidden>Watch again</button></section>
+<section class="scene" id="words" hidden><h2>A letter for you</h2><button id="env" aria-label="Open the letter"><span>✉️</span>Tap to open</button><div id="letter" dir="rtl" hidden></div><button class="btn" data-go="next" id="toGift" hidden>One last thing ✨</button></section>
 <section class="scene" id="present" hidden><h2 id="giftTitle">Tap the box</h2><button id="gift" aria-label="Open the present">🎁</button><figure id="prize" hidden></figure><button class="btn" id="replay" hidden>Watch again</button></section>
 </main>
 <script>
@@ -237,16 +266,41 @@ words:["💌","And finally, something I want to tell you"]
 const PARTS=Object.keys(INTROS);
 const STEPS_LIST=[["welcome"],["ask"]];
 // Friends: edit only this list
-const FRIENDS=["Omar","Hatem","Lord","Zezo","Rodina","Fatma","Retaa","Adopt","Mariem"].map(name=>({
- name,pass:"1234",
- things:[{src:"",text:"This reminds me of you"},{src:"",text:"This reminds me of you too"}],
- photos:[{src:"",text:"Our memory"}],
+// each letter is encrypted with its owner's password
+const LETTERS={"Fatma": ["apniuGHi9AstgGCk", "jZ0nzY8ExFfoe1ppFOFLWvbJmjc5junDTFMwOjag+rkX6z3SwaX3haG6pPWydJJIHV5PbxcghVLzYqFQ0EOStflvmdlmyR98uf20vsnuRSMkbkLubs6or0Jhg2OLC293w5hafMi2kiq2RpdqCB3x6JtgUIscj+bZUQTkjpZYmMvMBP7V+MimwKjk6XYl47sAr/QPZhLrwX1FYCYZ+VyMZRNZDm30RsXsyl70nMk12oIE6LW5cUpTHo6jA90Fmfk49+FmKaxTTPPmMUGczYzZAkT4wfpxj2gqBPrSc43uZCSnU0jV+2HDspndfP6S8EWJdciMANTWKvpQREQFdTN8qQw10YcWqvCJBuAmJ2oTwOVtPoSiB/ZCHzjJMK32TPRYq9IfiLxTU7uHs2j7VoOZ6kuIQkYT2Mw77o1kEy6F28xJqxKyeakQcJd1rXIpMrDASW4j0vmu49yl0EUY7b6ZknP61zqDdaUfzxd6pO1SKnA="], "Adopt": ["/MS8RX7cJak6y+tN", "QNgDpeZy8a3xYkrPCvTShM9ZFHL1BT1HEnA1ku9qo9Uad3GzwvbGwMoaeNtX5Un4jUgiTXK0V26dB18Gr6w8zir/gFLRR3y4+3s3QhOUuGPNeYgyxf9iNSw1EztH1Vg1LtbF80cjZimfgqMF71OsJMdjiWrBgZ4emCsJZ+uYuYMKRBbidR9fJ1CCg9cqhZSjrUP2N4ag2nPmYItG56cHnlT/vHM7NI3jXJ3dmXFmNUR0O7ml+ty++5anXfFqFj7QghLEi0UTXqFF/eDcBh0Q4xD9xwIotc9xDh1UTb4HoJGXK2hrR91hHB0Y6i1foQSbtAwlWbjT2UXjlTLbJzanSBCum+1fOYMOewI6mOWaRf0+gKYxHP7Mwx+L/9+Wnlx0aqMxJqZGfEena2OOeQS7WqqbmWOpPt3lXH+c3ov82T34aE2zJ3C/Xun2bkyuc7CXXAcgVQ72gWlh1l2Xze4RWlYVbCklmG+SwZVtUxhtw1DxyAXpCBE45ojzm8d8gpr7QOBBJeoWTWg7ToPL6Wk6rpmWqrdPmbspPK6V8IlkGTohSbGi/TFe590s6ILGWvfENKKgAc4K06mh+h1mxOQbIqBW3PFY1i6J4zAVWP13cI75fI5pOWMngS4eFa1xh0z7/fRwoSpmbnSTlSk="], "Rodaina": ["HlPnNkSR7WSabi48", "L3vIkL67id7siPIVLKV1SPnSyz62uPPh8+RIdUiQvt3WSXQVAsVRqasZi/BmbPTPboRFPKOPrqESIE/y/iz4TxOzZd5DCIcOLOM4ALr4dO7gkSyJUxD58RAAbJcWt5CtZ2JQr49F8cd+NZ1cn8E1clUx1uMnn3VhrR1nevItJyW4IYB6yc+tw6ObBTSxtU0rmG4QBj68ANUxypZIv/cinxmJhDYHybCb36cuaFAcD6pjkLZG59w8VzYbOjJ3MWyT7UfJ4Cb8QpK6eDNlT/Kw5/UWjub8HBcEePGbJhdVdfXe45xBUVhhESaQa66CynG0AF4C73x4YtrEs1kplb018GHd9uYJi1ZXn1zbgWW59R9y11kZrmqlzWUI138vR2KZKP5Wq6lvt7RGgKZXa7/uIuvYI2bU5wR7UyoTQahFMLzjt7NXDODpYJiu7wMle4fG3+Zknd2YTZOGSKPywr917rUXBTnlRgAqP1iCJjfBikiRaPJq5w8kxxyILwiNeb96hF252JlS4u6TiGN0QPBINza/C5EakMBqdi7o84Gcsr0LujeLmiQyZAE2SPlz/BJIiGDV26x+p053LZuBvv8/vr1fajhjzUjMcA=="], "Retaa": ["6aECw97Wd0FXqUaS", "vEvckx0B0vKR6yZUJySx5vxstE3k4OIXNmzF7K/l1C8tPucsh0VjgKTab6VKh8PI1YO5SwDwkXKFY5q85w68P6BmJr7SMWM+91pqXkqD7VsgXOATfA3cDz4SwU9TtLFIqCEGOpRKb+Tl2tNJBxZBes4m8g6eWV34iv20XTZ+nxnBZHt2u25LYMigOYcJahcJLCpGUGmoqvdMENlXWeXykzS2KW7sV1totx9MTpHymWXU74JVxyPCYhAv8ZNc1QjEIsO/8Kh2kYy49CiV+3/lAcY5s2IzNa1ZO1vhrL0rhSRl3rHDa/QnF208ty7KPOKaP0rRzYTBpdJc+w+MksZiXF/Gq0zlLvWrn7Cn1HqEXGplX28zRT2sPpxpvMzZJuMfJbOorC/LGz+X09KqcYpxjg55CQ/RUYYnsiV/78rJg+2Cld13CpM4L5hTNcsLlCZNp7Xu4xr+TTukuqFZUALecdYZ1Kd3XDbDu2eDOaFo3xdtjditB4yWTw8fyo509qKRohrwnNG6NR3dJQw2202tLMMUsE9DhAgQIfAnRj3ha4VxzzBIJ0yaVmkNZQgXVJcXsdaz3Hpvn0Vp53uFbvPUq4Rv1RZRfA/zooodVQcbTFit9u00q8lqnfxL5JroOoz4e0He9Y0uMCqViT/cV7nh99p2tQsnuHKOIeSVxsEVgzlz6rxYharggTJb8msr4v/ViELayJyBaDpBBzqpAgiCeA0rpuoreKDRbNWIhIF7S54/FQUoBfuJG9xBO7m3uOoEDOC65nlbC1dMUTNTEMxy+BUY6b8NjziGaP57dgB7UVyQT9OU4D67YAx/O52BDJzusgHTIupyYqUyqdJOSY2oxfgzCw0Y6z2gu3nLkNnLlUk6aap9fxP9YCVIXlPerwE/tmoUi+HYqRYj2IwiBP/PPV0YnxTUGR6OWkOm6zQYhXLhSyncWq/UBbmkxi0dcg=="], "Mariem": ["alxVAgkVebaagdG5", "BIR5CXUtF0paRcD8VUTMVBtL4/mag9b3FIx1cK+Y/GOM+n/xOEZHlXvT6Aqo7iI9o+dAzgTyUil1aeRvrdZDeNaGqvMxCwlIZaAVovVx6HuQvxqqgySX9IuyiStxTNTwI9UXJWoD1eSPE8KpBNwUz+uhBq2Qtk6lFH2OHthRew8gd4mht/kyFgTDfjP9nNwICWQPc9Y26MxRsbDInL/NUcVhJlnSEhuaYFCyewD5ycqkpcrjWpW2jVSibrr6Vfi48i+rYMSbgzLFLmkB6zkrmBJZqMYj63OQdP9qh1P4HFjLMPQWQwmKIgKeO/jWDUNE5IQBt+bx036rhfN5qjFUzvexHgQk0GB89SMygfKKUzMPB/iIIH8V6iSAyIQtKT0rEi0vGarvpeB8qlCpYIX8sjE+koK4IJOZ9WYOWe7cJoOPAgIH97Pzxt8pL18kdLcm01dR81Z6lX/6YtJoZMXVb0lVXP1KiJhsFx9SuymVk7vRT2/LC4282P7674sUy2IbSVqvLkSIov630oFZ6D2j+3wDJHGzkWw6Vt8ANI/DIRsmDuzIDGQ/nLGe3KM52i3s07RLxXWrMu2ACYE9y33JShDC4uN/VIOysqmf9AWfSJGaxyS/1qhaTmkVwLxus8pu3eTPBi3gZVvoph0OwwI2t4tZJun80mKiFw+fn1QvflzOCJcLKLK6wr2u27rfnqJkbaKFkjM0PA8="], "Omar": ["emQMOus2xLY6UgBe", "WwjW8o+CM72Fu05Z2ymuIewZ5Q2Z3wseaorKhCyBmhoGYdG8bg0f+9Y4jYMynA6gFXlK70FdMxe9QNKntpo+7TQh8+68A6Mwa3OTMwCMsB2TaTAjrOk+HRgcDgh8B5PcDkw8YLAY0GlI3Ctty5n8l32K5ktlCpvBRQC0gYuYr2cadRUPJRv6wA0ZGJLHN0bwn8rdoCp+LdwsySbMyVYxPouf20QU+BnllJVn9pXHLqXI22hZnq7p1We93OhGOX8+PFZKWpkLx/pv/KkElIle9KwqnmjDK9PTWAb7LpjcfITq1HVN8gJy0qKVIfaSG46qThGoEwqQ+GX64V7uppgo7J6g8B6xiw5UhI/S+z7q8QUm73RqayCnre0vCRlpsPqWqOF8C8ulcU7QclPQrpBOadlfHq0BImzH9vUfygNSE0GD0IyUp1tNq83JgNv9uzK/9Iy4qQhT+h9jXSjPHd3RCDKfK4qsHFHxnz+Ci0B4eK00Mfol014TsumbNBCipDqCSBcboctMlHaAGz1Sgav8HvAMeuaq0A7O7bz9xcXdv79ruqJQrE4vaHfcGvIsaTSS9YnM+bR3oeD5W2RhiU51Ur9ipQY/2qaaAP9QJ04qidVSsELJR/hmk117kqDoij0mIJCLVu4IbOt29zNJV6rVfSRvgs/ABfiXTA=="], "Zezo": ["cN1gHh+B5DARdPDG", "LYxCvikJQH7q08HNGcb0TpcPoiK6KneDIQD3+IqTB+rBLIPjapk6PqF7vxrUkNSgUV9zGv9dWtDIWpt1XDVA/ZST13mdyBFVbEojkFB4c9SJX+scovVb1gb+N3E9iwrK8ugRQDvrF9172zYMqSevIUnm2qAOi4iiiigUWzix76PKxGKoe2X1XVQYUTz7KeOc9rRChZeG1OXHetJg0EyBtrmI6/CNLAw4SiVTXWzxAqNtRB5Q524AX71GrIDMo8w4xtstCUZLLDVKoQS9tLFqt3TAYRqZ7bNHzLYRydQB016hPozfzNj+4++1g5UJFicXTG6kb5NX1GiJzcO4ZfMZFgARlF9xpIVRV8KA735uK/vZ8A3KZCAB8gbIpTOP2LESItvOHAO/NwS5qbB7797iHKomCPQ9ggEQClE8tci+h6aPeXfVAgGtcDC2OPbMF1xRp+hhSI4lnWD2orEGiJpAg2XCWYaTv6eV7CjIx1mbsMuMS+XViPyDUvIz2ARmj/tJ7wsRMNh3ct0Ls5pRcUbHo4HS2c/TEkyShxRslmhxMNl0G6qjVAhbtWsEUAY2lHYx8wBpxS3SZ7cs4/CwRaXg8yCHSfYm/mXmwibrbIoDuZgvl9+6zjpUEjEvgDLeHJqdgP1Rft5eYcMXL1gwOuoE0ZoMWRN9ftJ+MCmSiqYJGVyF3i3lzhCDdNrba1fKiSOdKM8FZ9wce7UGFOQLxCj4X78gLddmDg1MXBLHaQ2FnlH/JCY57teEig2qTwGhQFxgug2t7AIrGRCuaB85HlcalLv7yYPi4Z+Fr3I1xrH40XCEtjTkNqhRq23sWW/EJhAYx0ynph3GdEnJQeREhI3tgZNGxA=="], "Hatem": ["xpT1lIXy63q6prZb", "OHXCpRLe2fyQ2qCIaTtues5yjr2iss75bLpZH8I+1nfV3K1GRqmM32JeKVphl/JZO2h3ltFaW/AEeViM6+lmIdu9Joea6eDIqHHjsbNzYYL+2X/DYEZ7Foh+Qc+JOOCt5Alkk/D3UXOf5EQPgy9lhKSvpBG8eTr0WRTROi+6FMk7kNsl5tBNdMJOBYGjPbkJwLxDMPBln9bUPt04iiKnMeBc5+J2PS5uExBoGC+eJupuYLCZYTIO0j7MNODuadg0/U9iDpA8FkB0NqDOfX0XC6PLkGrfsVSKaLgtc8bsBEslYp6jmR6o2Bmq83yhTp7PjIF1iegcMc6b01+HusT0fmJtlgF64D4R7IlChTkPpOQ121EXI1UW1uhh6MLT10k4AEUUE3Mn46rUD4bR7fNYy7voDpFcLuIeZUxW/iJjPcTu0mKxmmmuUTno9cLw7s1cOT5sOFsnZWITvvtxF2J/zb33VQ7jEh1/CqLie468pNxY+a4AVW4SrYBGfaoj6FtQEbel7JMRcGkuck47JE7kOAQpEX7tnq6HGHDEvf7S4p88E9ycKVdeOSMmSwe0afKHA4RWxRtOgej6usMjQ80dUlSQcDHS/ilrabsnP97RXSYkRGJuNMrdj/Ll5M9RlF3+1c17wlCyD/7b6ZdCN6I/88JtA3/jfEHONcvLjM/0gmY26/Wv1AqYh4kj7gYxfHzcr99L1P4e9FAiqPbnAUVF9mUuHkgJNetEQYnWnafsJlYEq33UkIg="], "Lord": ["3mEshtQ3HKJ4Q1xD", "I+5qrSJ+mHkVL6SS5i7BwEiN38eWb0ui9WtEgbmTdoDnKEheY2XhEs35ac/bxN7yhG2yNONa7MrjhadCe3/GTt7WjHVvu4B+xkpqfMvSIjNZMVWfDwI/wGFUtiqttVxU5i4H8zj7ZgioKlVZdzY+dv59KmpARAj93zDsf+bKGrHDupFM5FwuOI+8hzUmFalnBEjbs98PdlKLQaKcfkZ6Q6PgoznTYyqe0Z/pC1bYU8CVuFCUZtJ3OgMRtjI4IvVl+lrxzI+wVvh2gkzYIU3Ied97qb7nfcnFpU3OrWxsz82oRkxEyg5ivLj877uSGYWrUtP1sBPpzTeaAgbV3cu7F3xNyqMKYIZwu4TvZZHSGpgilRWcRkpm8l3ORZuMV37YnSudduVYqdp13af9EHqbHoUxPvnKv8i9nI6B/2wAFRozVQUGxQ4cb0zfB9AQMDXr2ml2oVGWLRFpHxqrZ2XX8F6tGeA1Tg7s+r6sVf0excj6XnJpKsNByJfOiAr5J0SCne+7nseXdxub4bQdOQ7b8VXtA8mVmCVDcAhtjsLGf03++F4tBa0UYeprnON7H8Ok3juS8IMnXhUX70vjYypvnHLIEMngJ7fcoNoIY8Z950uZPgQkqkVQJyQ/lI6EPBBJi9Bl9wBaOisa4m1oSCQlra61rbFdsYrHDqfHXL0fPODFuicL+O92FjrWykeSn1H6cD6XBkXnPDRczvPMIK0HY9KheiOjKMUlFfTLSOwbudoXWpLyp2YVrvC1Y2CUbY6BOLy/WkhC7KkpJvOJrwpE2P7TjNkqusVM20Ge2XdoZaTyH+Wlisvpww0ucA0hlSWJvyiMuXoyniU6ZD/UxYfVVBPsMkNCv8DtUygocRF9xJVlJOrG79mD0CwxQTbiqOpRQ6Kr92/STpVjyZf16jLFlw=="]};
+const THEMES={"Omar": ["#14532d", "#03180d", "😛"], "Hatem": ["#333333", "#030303", "😊"], "Lord": ["#333333", "#030303", "😆"], "Zezo": ["#333333", "#030303", "😊"], "Rodaina": ["#d6407f", "#5a0c30", "👙"], "Fatma": ["#89cff0 0,#800020 45%", "#35000d", "😋"], "Retaa": ["#8a0303", "#1f0000", "👅"], "Adopt": ["#6d28d9", "#0b1040", "🫄"], "Mariem": ["#7d828a", "#24272c", "🤍"]};
+const ACCENTS={"Omar": ["#a7f3a0", "#22c55e"], "Hatem": ["#67e8f9", "#0891b2"], "Lord": ["#ffd166", "#b45309"], "Zezo": ["#d8b4fe", "#7e22ce"], "Rodaina": ["#ffc2dd", "#ff4f9a"], "Fatma": ["#89cff0", "#b0103a"], "Retaa": ["#ff8a80", "#d00000"], "Adopt": ["#c4b5fd", "#4f46e5"], "Mariem": ["#f1f5f9", "#94a3b8"]};
+const BASE_COLORS=[...colors];
+const FRIENDS=["Omar","Hatem","Lord","Zezo","Rodaina","Fatma","Retaa","Adopt","Mariem"].map(name=>({
+ name,
+ things:[1,2,3,4].map(()=>({src:"",text:"This reminds me of you"})),
+ photos:[{src:"",text:"Our memory"},{src:"",text:"Another memory"}],
  letter:"Hello,\n\nYour message goes here."
 }));
+["animal","flower","cartoon","food"].forEach((k,i)=>FRIENDS.find(f=>f.name==="Fatma").things[i].src=""+"fatma-"+k+".jpg");
+FRIENDS.find(f=>f.name==="Fatma").photos=[{src:"fatma-memory.jpg",text:"A memory"}];
+["animal","flower","cartoon","food"].forEach((k,i)=>FRIENDS.find(f=>f.name==="Adopt").things[i].src=""+"adopt-"+k+".jpg");
+FRIENDS.find(f=>f.name==="Adopt").photos=[1,2].map(n=>({src:"adopt-memory"+n+".jpg",text:"A memory"}));
+["animal","flower","cartoon","food"].forEach((k,i)=>FRIENDS.find(f=>f.name==="Rodaina").things[i].src=""+"rodaina-"+k+".jpg");
+FRIENDS.find(f=>f.name==="Rodaina").photos=[1,2].map(n=>({src:"rodaina-memory"+n+".jpg",text:"A memory"}));
+["animal","flower","cartoon","food"].forEach((k,i)=>FRIENDS.find(f=>f.name==="Mariem").things[i].src=""+"mariem-"+k+".jpg");
+FRIENDS.find(f=>f.name==="Mariem").photos=[1,2].map(n=>({src:"mariem-memory"+n+".jpg",text:"A memory"}));
+["animal","flower","cartoon","food"].forEach((k,i)=>FRIENDS.find(f=>f.name==="Retaa").things[i].src=""+"retaa-"+k+".jpg");
+FRIENDS.find(f=>f.name==="Retaa").photos=[1,2].map(n=>({src:"retaa-memory"+n+".jpg",text:"A memory"}));
+["animal","flower","cartoon","food"].forEach((k,i)=>FRIENDS.find(f=>f.name==="Zezo").things[i].src=""+"zezo-"+k+".jpg");
+FRIENDS.find(f=>f.name==="Zezo").photos=[1,2].map(n=>({src:"zezo-memory"+n+".jpg",text:"A memory"}));
+["animal","flower","cartoon","food"].forEach((k,i)=>FRIENDS.find(f=>f.name==="Hatem").things[i].src=""+"hatem-"+k+".jpg");
+FRIENDS.find(f=>f.name==="Hatem").photos=[1,2].map(n=>({src:"hatem-memory"+n+".jpg",text:"A memory"}));
+["animal","flower","cartoon","food"].forEach((k,i)=>FRIENDS.find(f=>f.name==="Omar").things[i].src=""+"omar-"+k+".jpg");
+FRIENDS.find(f=>f.name==="Omar").photos=[1].map(n=>({src:"omar-memory"+n+".jpg",text:"A memory"}));
+["animal","flower","cartoon","food"].forEach((k,i)=>FRIENDS.find(f=>f.name==="Lord").things[i].src=""+"lord-"+k+".jpg");
+FRIENDS.find(f=>f.name==="Lord").photos=[1,2].map(n=>({src:"lord-memory"+n+".jpg",text:"A memory"}));
+let party;
 let friend;
 function build(){
  STEPS_LIST.length=0;STEPS_LIST.push(["welcome"],["ask"],["pick"]);
  PARTS.forEach(id=>{
+  if(id==="memories"&&!DATA.photos.length)return;
   STEPS_LIST.push(["intro",id]);
   const list=id==="reminds"?DATA.things:id==="memories"?DATA.photos:[0];
   list.forEach((_,i)=>STEPS_LIST.push([id,i]));
@@ -258,9 +312,16 @@ $("names").append(...FRIENDS.map(f=>{
  b.onclick=()=>{friend=f;$("pickTitle").textContent="Hi "+f.name+"!";$("names").hidden=true;$("login").hidden=false;$("fpass").focus()};
  return b;
 }));
-function unlock(){
- if($("fpass").value.trim()!==friend.pass){$("bad").textContent="Incorrect password";return}
- Object.assign(DATA,{things:friend.things,photos:friend.photos,letter:friend.letter});build();move(at+1);
+async function unlock(){
+ try{
+  const enc=new TextEncoder(),raw=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey("raw",enc.encode($("fpass").value.trim().normalize("NFC")),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("xmas-"+friend.name),iterations:150000},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const [iv,data]=LETTERS[friend.name];
+  friend.letter=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:raw(iv)},key,raw(data)));
+ }catch(e){$("bad").textContent="Incorrect password";return}
+ Object.assign(DATA,{things:friend.things,photos:friend.photos,letter:friend.letter});
+ [...friend.things,...friend.photos].forEach(x=>{if(x.src)new Image().src=x.src});build();move(at+1);
 }
 $("enter").onclick=unlock;$("fpass").onkeydown=e=>{if(e.key==="Enter")unlock()};
 $("dots").append(...PARTS.map(()=>document.createElement("i")));
@@ -304,8 +365,24 @@ function render(){
  $("dots").hidden=done<0;
  if(id!=="welcome"&&!started){started=wanted=true;$("music").hidden=false;play(true)}
  if(id==="ask")resetNo();
+ const t=friend&&at>2?THEMES[friend.name]:null;
+ document.body.style.background=t?`radial-gradient(circle at 50% 0,${t[0]},${t[1]} 85%) fixed`:"";
+ document.documentElement.style.background=t?t[1]:"";
+ document.body.classList.toggle("themed",!!t);
+ const c=t?ACCENTS[friend.name]:null,root=document.documentElement.style;
+ if(c){root.setProperty("--gold",c[0]);root.setProperty("--a",c[1])}else{root.removeProperty("--gold");root.removeProperty("--a")}
+ colors.splice(0,colors.length,...(c?[c[0],c[1],"#ffffff",c[0],c[1]]:BASE_COLORS));
+ $("hero").textContent=t&&id==="intro"&&arg==="reminds"?friend.name:"";
+ if(t&&id==="intro"){
+  burst(50);
+  $("introIcon").textContent=t[2];
+  if(!calm)for(let i=0;i<14;i++){
+   const e=document.createElement("span");e.className="float";e.textContent=t[2];e.setAttribute("aria-hidden","true");
+   e.style.left=Math.random()*92+"%";e.style.animationDelay=Math.random()*1.5+"s";e.onanimationend=()=>e.remove();document.body.append(e);
+  }
+ }
  if(id==="pick"){$("pickTitle").textContent="Who are you?";$("names").hidden=false;$("login").hidden=true;$("fpass").value=$("bad").textContent=""}
- if(id==="intro"){$("introIcon").textContent=INTROS[arg][0];$("introText").textContent=INTROS[arg][1]}
+ if(id==="intro"){$("introIcon").textContent=t?t[2]:INTROS[arg][0];$("introText").textContent=INTROS[arg][1]}
  if(id==="reminds"){
   const f=$("thing");fill(f,DATA.things[arg]);
   const m=f.firstChild,box=document.createElement("div");box.style.overflow="hidden";m.replaceWith(box);box.append(m);
@@ -316,7 +393,8 @@ function render(){
  }
  if(id==="show"){$("stage").classList.remove("open");void $("stage").offsetWidth;setTimeout(()=>$("stage").classList.add("open"),100)}
  if(id==="tree")lights();
- if(id==="words")type();
+ if(id==="words"){$("letter").dataset.head=THEMES[friend.name][2]+" "+friend.name+" "+THEMES[friend.name][2];$("env").hidden=false;$("letter").hidden=true;$("toGift").hidden=true}
+ $("end").hidden=$("zoom").hidden=true;clearInterval(party);
  if(id==="present"){
   $("gift").hidden=$("gift").disabled=false;$("gift").classList.remove("shake");
   $("prize").hidden=$("replay").hidden=true;$("giftTitle").textContent="Tap the box";
@@ -332,7 +410,14 @@ function move(to){
 const next=()=>move(at+1);
 ["sure","toThings","toMemories","next","toGift","treeNext"].forEach(i=>$(i).onclick=next);
 document.querySelectorAll("#welcome .btn,#show .btn").forEach(b=>b.onclick=next);
-$("toGift").onclick=()=>move(0);
+$("env").onclick=()=>{$("env").hidden=true;$("letter").hidden=false;burst(60);type()};
+$("toGift").onclick=()=>{
+ $("endIcon").textContent=THEMES[friend.name][2];$("endName").textContent=friend.name;$("end").hidden=false;$("back").hidden=true;
+ burst(120);burst(16,true);party=setInterval(()=>burst(45),1400);
+};
+$("again").onclick=()=>{clearInterval(party);$("end").hidden=true;move(0)};
+document.addEventListener("click",e=>{if(e.target.matches("figure img")){$("zoom").firstChild.src=e.target.src;$("zoom").hidden=false}});
+$("zoom").onclick=()=>$("zoom").hidden=true;
 $("back").onclick=()=>move(at-1);
 $("no").onclick=()=>{
  noes++;
